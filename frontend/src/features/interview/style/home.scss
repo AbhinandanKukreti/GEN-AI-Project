@@ -1,0 +1,435 @@
+.interview-plan-ui {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 44px 18px 34px;
+  color: #f6f7fb;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(234, 0, 94, 0.16), transparent 34%),
+    linear-gradient(180deg, #101114 0%, #07080b 100%);
+}
+
+.interview-shell {
+  width: min(100%, 1080px);
+}
+
+.interview-header {
+  margin: 0 auto 36px;
+  text-align: center;
+
+  .interview-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    font-weight: 850;
+    line-height: 1.08;
+  }
+
+  .highlight {
+    color: #ff0a68;
+    background: linear-gradient(90deg, #ff005f 0%, #f356a9 56%, #aa61ff 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .interview-subtitle {
+    width: min(100%, 620px);
+    margin: 14px auto 0;
+    color: #98a0af;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+.interview-card {
+  overflow: hidden;
+  border: 1px solid rgba(132, 145, 170, 0.18);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(20, 25, 33, 0.94), rgba(9, 12, 17, 0.94)),
+    #11161f;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+.interview-input-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.input-panel {
+  min-height: 640px;
+  padding: 42px 38px 36px;
+  background: rgba(15, 20, 28, 0.64);
+}
+
+.profile-panel {
+  border-left: 1px solid rgba(132, 145, 170, 0.18);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+  margin-bottom: 24px;
+}
+
+.section-icon,
+.upload-cloud,
+.spark-icon {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.section-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: #ff005f;
+  box-shadow: 0 0 18px rgba(255, 0, 95, 0.65);
+}
+
+.section-icon--brief::before {
+  content: "";
+  position: absolute;
+  inset: 5px 4px;
+  border-top: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.section-icon--profile {
+  clip-path: polygon(50% 8%, 95% 88%, 5% 88%);
+}
+
+.section-title {
+  flex: 1;
+  margin: 0;
+  color: #eef2f8;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.required-badge,
+.field-label span {
+  color: #ff005f;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #dce3ee;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid rgba(110, 123, 145, 0.12);
+  border-radius: 6px;
+  outline: none;
+  resize: none;
+  color: #e8edf6;
+  background: #19212b;
+  font: inherit;
+  line-height: 1.55;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+
+  &::placeholder {
+    color: #727c8d;
+  }
+
+  &:focus {
+    border-color: rgba(255, 0, 95, 0.72);
+    background: #1b2430;
+    box-shadow: 0 0 0 3px rgba(255, 0, 95, 0.12);
+  }
+}
+
+.job-description-input {
+  min-height: 500px;
+  padding: 22px;
+}
+
+.char-counter {
+  margin-top: -34px;
+  padding-right: 16px;
+  color: #8790a0;
+  font-size: 0.8rem;
+  text-align: right;
+  pointer-events: none;
+}
+
+.resume-upload-section {
+  margin-bottom: 26px;
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.file-drop-zone {
+  min-height: 188px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  border: 2px dashed rgba(137, 150, 171, 0.35);
+  border-radius: 8px;
+  color: #f1f5fb;
+  background: rgba(17, 23, 32, 0.72);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+
+  &:hover {
+    border-color: rgba(255, 0, 95, 0.8);
+    background: rgba(255, 0, 95, 0.05);
+    transform: translateY(-1px);
+  }
+
+  strong {
+    font-size: 0.92rem;
+  }
+
+  small {
+    color: #8c96a6;
+    font-size: 0.78rem;
+  }
+}
+
+.upload-cloud {
+  width: 34px;
+  height: 22px;
+  border-radius: 16px 16px 10px 10px;
+  background: #ff005f;
+  box-shadow: 0 0 20px rgba(255, 0, 95, 0.65);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+
+  &::before {
+    width: 18px;
+    height: 18px;
+    left: 5px;
+    top: -8px;
+  }
+
+  &::after {
+    width: 14px;
+    height: 14px;
+    right: 5px;
+    top: -5px;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 26px;
+  color: #798393;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgba(132, 145, 170, 0.18);
+  }
+}
+
+.description-input {
+  min-height: 138px;
+  padding: 18px;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 24px 0 32px;
+  padding: 16px 18px;
+  border: 1px solid rgba(37, 103, 213, 0.34);
+  border-radius: 6px;
+  color: #d6e3ff;
+  background: rgba(25, 69, 145, 0.22);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.notice-dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #58a4ff;
+  box-shadow: 0 0 14px rgba(88, 164, 255, 0.8);
+}
+
+.generate-button {
+  min-height: 58px;
+  width: min(100%, 340px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  float: right;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: linear-gradient(90deg, #ff005f 0%, #ff0f73 48%, #f64bb2 100%);
+  box-shadow: 0 16px 36px rgba(255, 0, 95, 0.35);
+  cursor: pointer;
+  font-size: 0.94rem;
+  font-weight: 850;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 20px 44px rgba(255, 0, 95, 0.44);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.68;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.spark-icon {
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+}
+
+.interview-footer {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+  min-height: 88px;
+  padding: 0 38px;
+  border-top: 1px solid rgba(132, 145, 170, 0.18);
+
+  p {
+    margin: 0;
+    color: #778193;
+    font-size: 0.78rem;
+  }
+}
+
+.form-error {
+  margin: 18px 38px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 0, 95, 0.35);
+  border-radius: 6px;
+  color: #ffb8cf;
+  background: rgba(255, 0, 95, 0.08);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+
+  a {
+    color: #7d8797;
+    font-size: 0.78rem;
+    text-decoration: none;
+
+    &:hover {
+      color: #f2f4f8;
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .interview-input-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .input-panel {
+    min-height: auto;
+  }
+
+  .profile-panel {
+    border-top: 1px solid rgba(132, 145, 170, 0.18);
+    border-left: 0;
+  }
+
+  .job-description-input {
+    min-height: 360px;
+  }
+
+  .interview-footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 24px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .interview-plan-ui {
+    padding: 28px 12px;
+  }
+
+  .interview-header {
+    margin-bottom: 26px;
+  }
+
+  .input-panel {
+    padding: 26px 18px;
+  }
+
+  .section-header {
+    align-items: flex-start;
+  }
+
+  .required-badge {
+    margin-top: 2px;
+  }
+
+  .generate-button {
+    width: 100%;
+    float: none;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 14px 22px;
+  }
+}

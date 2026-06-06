@@ -1,0 +1,365 @@
+.interview-report-page {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 34px 18px;
+  color: #f6f7fb;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(234, 0, 94, 0.16), transparent 34%),
+    linear-gradient(180deg, #101114 0%, #07080b 100%);
+}
+
+.report-shell {
+  width: min(100%, 1240px);
+  min-height: calc(100vh - 68px);
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 330px;
+  overflow: hidden;
+  border: 1px solid rgba(132, 145, 170, 0.18);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(20, 25, 33, 0.94), rgba(9, 12, 17, 0.94)),
+    #11161f;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+.report-sidebar,
+.skill-panel {
+  padding: 44px 34px;
+  background: rgba(15, 20, 28, 0.64);
+}
+
+.report-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid rgba(132, 145, 170, 0.18);
+}
+
+.score-card {
+  margin-bottom: 54px;
+  padding: 20px;
+  border: 1px solid rgba(255, 0, 95, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 0, 95, 0.06);
+
+  span {
+    display: block;
+    color: #98a0af;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  strong {
+    display: block;
+    margin-top: 10px;
+    color: #ffffff;
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+}
+
+.report-nav {
+  display: grid;
+  gap: 22px;
+
+  a {
+    color: #dce3ee;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 160ms ease, transform 160ms ease;
+
+    &:hover {
+      color: #ff0a68;
+      transform: translateX(3px);
+    }
+  }
+}
+
+.report-content {
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
+  padding: 48px 46px 56px;
+  scrollbar-color: rgba(255, 0, 95, 0.5) rgba(132, 145, 170, 0.1);
+  scrollbar-width: thin;
+}
+
+.report-header {
+  margin-bottom: 34px;
+
+  p {
+    margin: 0 0 10px;
+    color: #ff0a68;
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 850;
+    line-height: 1.08;
+  }
+
+  span {
+    display: block;
+    margin-top: 14px;
+    color: #98a0af;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+}
+
+.report-section {
+  padding-top: 26px;
+
+  & + .report-section {
+    margin-top: 26px;
+    border-top: 1px solid rgba(132, 145, 170, 0.18);
+  }
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  h2 {
+    margin: 0;
+    color: #eef2f8;
+    font-size: 1.18rem;
+    font-weight: 850;
+  }
+}
+
+.section-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: #ff005f;
+  box-shadow: 0 0 18px rgba(255, 0, 95, 0.65);
+}
+
+.question-list,
+.roadmap-list {
+  display: grid;
+  gap: 16px;
+}
+
+.question-card,
+.roadmap-card {
+  border: 1px solid rgba(110, 123, 145, 0.16);
+  border-radius: 8px;
+  background: #19212b;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.18);
+}
+
+.question-card {
+  padding: 22px;
+
+  h3 {
+    margin: 0 0 14px;
+    color: #f4f7fb;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  p {
+    margin: 10px 0 0;
+    color: #aab3c2;
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  strong {
+    color: #e8edf6;
+  }
+}
+
+.roadmap-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.roadmap-card {
+  padding: 20px;
+
+  span {
+    display: inline-flex;
+    margin-bottom: 16px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #ff7fb4;
+    background: rgba(255, 0, 95, 0.1);
+    font-size: 0.74rem;
+    font-weight: 850;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    color: #f4f7fb;
+    font-size: 0.98rem;
+  }
+
+  p {
+    margin: 0;
+    color: #aab3c2;
+    font-size: 0.88rem;
+    line-height: 1.55;
+
+    & + p {
+      margin-top: 10px;
+    }
+  }
+}
+
+.report-state-card {
+  width: min(100%, 520px);
+  padding: 34px;
+  border: 1px solid rgba(132, 145, 170, 0.18);
+  border-radius: 8px;
+  color: #f6f7fb;
+  background:
+    linear-gradient(180deg, rgba(20, 25, 33, 0.94), rgba(9, 12, 17, 0.94)),
+    #11161f;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+
+  h1 {
+    margin: 18px 0 10px;
+    font-size: 1.55rem;
+  }
+
+  p {
+    margin: 0 0 22px;
+    color: #aab3c2;
+    line-height: 1.55;
+  }
+
+  a {
+    color: #ff7fb4;
+    font-weight: 800;
+    text-decoration: none;
+  }
+}
+
+.skill-panel {
+  border-left: 1px solid rgba(132, 145, 170, 0.18);
+
+  h2 {
+    margin: 62px 0 26px;
+    color: #eef2f8;
+    font-size: 1.18rem;
+    font-weight: 850;
+  }
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(110, 123, 145, 0.32);
+  border-radius: 8px;
+  color: #f1f5fb;
+  background: rgba(17, 23, 32, 0.72);
+  font-size: 0.95rem;
+  font-weight: 800;
+
+  small {
+    padding: 4px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+  }
+}
+
+.skill-tag--low small {
+  color: #9eecc2;
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.skill-tag--medium small {
+  color: #ffd37a;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.skill-tag--high {
+  border-color: rgba(255, 0, 95, 0.38);
+
+  small {
+    color: #ff9fbe;
+    background: rgba(255, 0, 95, 0.16);
+  }
+}
+
+@media (max-width: 1080px) {
+  .report-shell {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .skill-panel {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(132, 145, 170, 0.18);
+    border-left: 0;
+
+    h2 {
+      margin-top: 0;
+    }
+  }
+
+  .report-content {
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .interview-report-page {
+    padding: 18px 12px;
+  }
+
+  .report-shell {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .report-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(132, 145, 170, 0.18);
+  }
+
+  .report-sidebar,
+  .report-content,
+  .skill-panel {
+    padding: 28px 20px;
+  }
+
+  .score-card {
+    margin-bottom: 24px;
+  }
+
+  .report-nav {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .roadmap-list {
+    grid-template-columns: 1fr;
+  }
+}
